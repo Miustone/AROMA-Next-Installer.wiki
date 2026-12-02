@@ -1,8 +1,8 @@
 # AROMA-Next-Installer (`ANI`) & Filemanager (`ANF`) — Wiki
 
-Welcome to the official documentation & developer guide for **[AROMA-Next-Installer (`ANI`)](https://github.com/Miustone/AROMA-Next-Installer)** (`V26.12-RC4+`) and **AROMA-Next-Filemanager (`ANF`)**.
+Welcome to the official documentation & developer guide for **[AROMA-Next-Installer (`ANI`)](https://github.com/Miustone/AROMA-Next-Installer)** and **AROMA-Next-Filemanager (`ANF`)**.
 
-> **🚀 New in `V26.12-RC4`:** Full **60–120Hz Material 3 Touch GUI + Stereo Speaker Audio** directly inside **Magisk, KernelSU & APatch Manager** (`BOOTMODE=1`, Android 10–17+), **Universal Root-App Bridge** via [`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action), and **1-Tap Automatic Recovery Handover (`handover_to_recovery()`)**!
+> **🚀 Full 60–120Hz Touch GUI + Stereo Speaker Audio** works directly inside **Magisk, KernelSU & APatch Manager** (`BOOTMODE=1`, Android 10–17+) AND **Custom Recovery** (`BOOTMODE=0`), with **Universal Root-App Bridge** via [`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action) and **1-Tap Automatic Recovery Handover (`handover_to_recovery()`)**!
 
 ## Wiki Contents
 
@@ -22,7 +22,7 @@ Welcome to the official documentation & developer guide for **[AROMA-Next-Instal
 
 ## Quick Links
 - **[Latest Releases & 4 Ready-to-Flash ZIPs](https://github.com/Miustone/AROMA-Next-Installer/releases)**
-- **[Full Single-Page WIKI.md in Repo](https://github.com/Miustone/AROMA-Next-Installer/blob/main/WIKI.md)**
+- **[Single-Page WIKI.md (Source of Truth)](https://github.com/Miustone/AROMA-Next-Installer/blob/main/WIKI.md)**
 - **[Changelog](https://github.com/Miustone/AROMA-Next-Installer/blob/main/CHANGELOG.md)**
 - **[Zero-Bloat CI Action (`Miustone/aroma-next-action`)](https://github.com/Miustone/aroma-next-action)**
 - **[Live Ecosystem Registry (`REGISTRY.md`)](https://github.com/Miustone/aroma-next-action/blob/main/REGISTRY.md)**
