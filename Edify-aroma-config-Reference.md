@@ -208,7 +208,30 @@ endif;
 - `gotolabel("menu");` + `goto("menu");` / `back("1");`
 - `filemanager();` or `filemanager("/data/adb/modules");`
 - `install(title, desc, ico [, finish_desc])` → returns backend exit code string (`"0"` on success)
+- `wizard("META-INF/com/google/android/aroma/my-wizard.json")` → launches a declarative JSON/JSONC wizard flow from inside Edify *(New in V26.12-RC5)*
 - `reboot("onfinish");`
+
+---
+
+### 4b. Declarative Wizard Mode (`ani-wizard.json`) *(New in V26.12-RC5)*
+
+Alongside 100% backwards-compatible classic Edify (`aroma-config`), `ANI` now ships a zero-dependency **Declarative JSON/JSONC Wizard Engine** (`src/libs/ani_json.c`, `src/libs/ani_wizard_eval.c`, `src/ui/aui_wizard.c`):
+
+- **Zero-Boilerplate Auto-Detection:** Drop `META-INF/com/google/android/ani-wizard.json` (or `META-INF/com/google/android/aroma/ani-wizard.json`) into your ZIP — `ANI` detects and launches it automatically without needing an `aroma-config`! (Or call `wizard("path/in/zip.json")` from an existing `aroma-config`.)
+- **JSONC Friendly:** Supports `//` line comments, `/* ... */` block comments, trailing commas, and full UTF-8 `\uXXXX` escapes.
+- **Built-In Features:**
+  - **Top-Level Metadata & Appearance:** `title`, `version`, `author`, `device`, `theme`, `accent`, `font`, `transition`, `output_prop` (default `wizard.prop`), `output_env` (default `install.env` — POSIX single-quote escaped `export KEY='val'`, safe to `. "$AROMA_TMP/install.env"` in `customize.sh` / `update-binary-installer`!).
+  - **Shell Probes & Defaults:** Run `probes[]` once on launch (`{ "key": "android_sdk", "cmd": "getprop ro.build.version.sdk", "default": "35" }`) and pre-seed `defaults{}` + built-ins (`slot`, `bootmode`, `volkey`, `dpi`, `arch`, `ani_version`).
+  - **Conditional Logic (`visible_if`):** Supported on both pages and individual items (`==`, `!=`, `>=`, `<=`, `>`, `<`, `~=` substring, `!`, `&&`, `||`, `(...)`).
+  - **Template Interpolation (`{{key}}` / `{{key|fallback}}`):** Works in titles, subtitles, body text, and item labels.
+  - **Supported Page `type`s:** `welcome` / `viewbox`, `textbox` / `agreebox`, `selectbox` / `radio`, `checkbox`, `menubox` (with `jump_to`), `slider`, `input` / `inputbox`, `summary`, `confirm`, `alert`, `filemanager`, `install`, `reboot`.
+  - **Full Dual-Mode Parity:** Automatically renders in 60–120Hz 32-Bit Touch GUI (`BOOTMODE=0` & `BOOTMODE=1` Android 10–17+) AND Volume-Key Mode (`--volkey`) with stack-based Back navigation!
+- **Complete Working Example:** See [`docs/examples/ani-wizard.json`](docs/examples/ani-wizard.json).
+- **Static Linter & Host Unit Tests:**
+  ```sh
+  python3 build.py --check-config docs/examples/ani-wizard.json
+  gcc -std=c11 -Wall -Wextra -Werror tests/test_wizard_json.c src/libs/ani_json.c src/libs/ani_wizard_eval.c -o /tmp/test_wizard_json && /tmp/test_wizard_json
+  ```
 
 ---
 
