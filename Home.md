@@ -21,8 +21,9 @@ Welcome to the official documentation & developer guide for **[AROMA-Next-Instal
 ---
 
 ## Quick Links
+- **[IBM Carbon Project Website](https://miustone.github.io/AROMA-Next-Installer/)**
 - **[Latest Releases & 4 Ready-to-Flash ZIPs](https://github.com/Miustone/AROMA-Next-Installer/releases)**
-- **[Single-Page WIKI.md (Source of Truth)](https://github.com/Miustone/AROMA-Next-Installer/blob/main/WIKI.md)**
+- **[Single-Page WIKI.md (Source of Truth)](https://github.com/Miustone/AROMA-Next-Installer/blob/main/docs/WIKI.md)**
 - **[Changelog](https://github.com/Miustone/AROMA-Next-Installer/blob/main/CHANGELOG.md)**
 - **[Zero-Bloat CI Action (`Miustone/aroma-next-action`)](https://github.com/Miustone/aroma-next-action)**
 - **[Live Ecosystem Registry (`REGISTRY.md`)](https://github.com/Miustone/aroma-next-action/blob/main/REGISTRY.md)**
